@@ -41,7 +41,7 @@ def test_calculator_result_goes_back_to_the_model():
         "A heat pump delivers 12,000 kWh of heat at a COP of 2.5. How much electricity does it use?",
     )
     tool_msgs = [m for m in messages if isinstance(m, ToolMessage)]
-    assert [(m.name, m.content) for m in tool_msgs] == [("calculate", "4800")]
+    assert [(m.name, m.content) for m in tool_msgs] == [("calculate", "4800.0")]
     assert messages[-1].text == "It needs 4,800 kWh."
     assert [type(m).__name__ for m in messages] == [
         "HumanMessage",
